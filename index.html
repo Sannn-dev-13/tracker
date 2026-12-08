@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IG Tracker - Cek Unfollow</title>
+    <!-- Google Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  </head>
+  <body>
+    <!-- ===== VIDEO BACKGROUND ===== -->
+    <video class="bg-video" autoplay muted loop playsinline preload="metadata">
+      <source src="img/bg-video.mp4.mp4" type="video/mp4" />
+      <img src="img/g4.jpeg" alt="background" />
+    </video>
+    <div class="overlay"></div>
+
+    <!-- ===== KONTAINER UTAMA ===== -->
+    <div class="container">
+      <header>
+        <div class="header-top">
+          <h1 data-i18n="appTitle">IG Tracker</h1>
+          <!-- Language Switcher -->
+          <div class="language-switcher">
+            <button
+              class="lang-btn active"
+              data-lang="id"
+              aria-label="Bahasa Indonesia"
+            >
+              🇮🇩 ID
+            </button>
+            <span class="lang-divider">|</span>
+            <button class="lang-btn" data-lang="en" aria-label="English">
+              🇬🇧 EN
+            </button>
+          </div>
+        </div>
+        <p class="subtitle" data-i18n="appSubtitle">
+          Cari tahu siapa saja yang <strong>tidak follow balik</strong> akun
+          Instagram kamu.
+        </p>
+        <p class="credit">by<strong>Asrul Sani</strong></p>
+      </header>
+
+      <!-- ===== UPLOAD SECTION ===== -->
+      <section class="upload-section">
+        <form id="uploadForm" action="api/compare.php" method="POST" enctype="multipart/form-data">
+          <div class="file-group">
+            <label for="followersFile" data-i18n="labelFollowers">
+              📁 Pilih file <strong>followers_1.json</strong>
+            </label>
+            <input type="file" id="followersFile" name="followers" accept=".json" required />
+          </div>
+
+          <div class="file-group">
+           <input type="file" id="followingFile" name="following" accept=".json" required />
+              📁 Pilih file <strong>following.json</strong>
+            </label>
+            <input type="file" id="followingFile" accept=".json" required />
+          </div>
+
+          <button type="submit" id="submitBtn" data-i18n="btnSubmit">
+            Cek Sekarang
+          </button>
+        </form>
+      </section>
+
+      <!-- ===== RESULT SECTION ===== -->
+      <section class="result-section" id="resultSection">
+        <div id="loading" class="hidden">
+          <div class="spinner"></div>
+          <p data-i18n="loadingText">Sedang memproses...</p>
+        </div>
+
+        <div id="resultOutput" class="hidden">
+          <h2 data-i18n="resultTitle">
+            📋 Daftar Akun yang Tidak Follow Balik
+          </h2>
+          <p id="resultCount" class="hidden result-count"></p>
+          <div id="resultList"></div>
+        </div>
+
+        <div id="errorMessage" class="hidden error"></div>
+      </section>
+
+      <!-- ===== FOOTER ===== -->
+      <footer>
+        <p data-i18n="footerSecurity">
+          🔒 Data hanya diproses di server, tidak disimpan.
+        </p>
+        <p>
+          <button
+            type="button"
+            id="resetHiddenBtn"
+            class="link-btn"
+            data-i18n="footerReset"
+          >
+            🔄 Reset daftar akun yang sudah ditandai unfollow
+          </button>
+        </p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

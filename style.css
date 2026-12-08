@@ -1,0 +1,573 @@
+/* ============================================================
+   RESET DASAR
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   BODY & LAYAR
+   ============================================================ */
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #0b0b0b;
+  position: relative;
+}
+
+/* ============================================================
+   VIDEO BACKGROUND & OVERLAY
+   ============================================================ */
+.bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: -1;
+}
+
+/* ============================================================
+   KONTAINER UTAMA – Glassmorphism
+   ============================================================ */
+.container {
+  max-width: 700px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-radius: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  padding: 35px 40px;
+  position: relative;
+  z-index: 1;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.container:hover {
+  transform: scale(1.01);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+header h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #4fc3f7 0%, #1e88e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+  animation: gradienAnim 5s ease-in-out infinite alternate;
+  letter-spacing: -0.5px;
+}
+
+@keyframes gradienAnim {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+header p {
+  color: #e0e0e0;
+  font-size: 1rem;
+  margin-top: 4px;
+  margin-bottom: 28px;
+  line-height: 1.6;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+header p strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ============================================================
+   LANGUAGE SWITCHER
+   ============================================================ */
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.lang-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.5);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: auto;
+  box-shadow: none;
+}
+
+.lang-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  transform: none;
+  box-shadow: none;
+}
+
+.lang-btn.active {
+  background: linear-gradient(135deg, #4fc3f7, #1e88e5);
+  color: #fff;
+  border-color: #1e88e5;
+  box-shadow: 0 2px 12px rgba(30, 136, 229, 0.3);
+}
+
+.lang-divider {
+  color: rgba(255, 255, 255, 0.15);
+}
+
+/* ============================================================
+   UPLOAD SECTION
+   ============================================================ */
+.upload-section {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(4px);
+  border-radius: 20px;
+  padding: 24px 28px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+
+.upload-section:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.file-group {
+  margin-bottom: 18px;
+}
+
+.file-group:last-of-type {
+  margin-bottom: 22px;
+}
+
+.file-group label {
+  display: block;
+  color: #e8e8e8;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.file-group label strong {
+  color: #ffffff;
+}
+
+.file-group input[type="file"] {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 2px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  font-size: 0.95rem;
+  color: #ddd;
+  cursor: pointer;
+  transition:
+    border-color 0.25s,
+    background 0.25s;
+}
+
+.file-group input[type="file"]:hover {
+  border-color: #4fc3f7;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.file-group input[type="file"]:focus {
+  outline: none;
+  border-color: #1e88e5;
+  box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.2);
+}
+
+/* ============================================================
+   TOMBOL UTAMA – Biru
+   ============================================================ */
+button {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #4fc3f7, #1e88e5);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(30, 136, 229, 0.25);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.3px;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(30, 136, 229, 0.4);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+button::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.15) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+button:hover::after {
+  opacity: 1;
+}
+
+/* ============================================================
+   HASIL
+   ============================================================ */
+.result-section {
+  margin-top: 10px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#resultOutput {
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 20px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#resultOutput h2 {
+  color: #fff;
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: 10px;
+  font-weight: 600;
+}
+
+.result-count {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 12px;
+}
+
+#resultList {
+  max-height: 420px;
+  overflow-y: auto;
+  border-radius: 14px;
+  padding: 4px 0;
+}
+
+#resultList::-webkit-scrollbar {
+  width: 6px;
+}
+#resultList::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+}
+#resultList::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+#resultList::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================================
+   ITEM DAFTAR
+   ============================================================ */
+.list-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: 4px;
+  padding: 12px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: #e0e0e0;
+  animation: fadeSlideIn 0.4s ease forwards;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+.list-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+}
+
+@keyframes fadeSlideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.list-item .username {
+  color: #fff;
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.list-item .status-label {
+  margin-left: auto;
+  color: #4fc3f7; /* biru muda */
+  font-weight: 600;
+  margin-right: 12px;
+  font-size: 0.85rem;
+}
+
+/* Tombol "Sudah unfollow" */
+.mark-btn {
+  width: auto;
+  padding: 6px 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.04);
+  color: #ccc;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.mark-btn:hover {
+  background: #1e88e5;
+  color: #fff;
+  border-color: #1e88e5;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(30, 136, 229, 0.25);
+}
+
+/* ============================================================
+   LOADING
+   ============================================================ */
+#loading {
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 30px 0 20px;
+  text-align: center;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(255, 255, 255, 0.08);
+  border-top-color: #4fc3f7;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#loading p {
+  color: #bbb;
+  font-weight: 500;
+  font-size: 1rem;
+  animation: pulseText 1.4s ease-in-out infinite;
+}
+
+@keyframes pulseText {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   ERROR
+   ============================================================ */
+.error {
+  background: rgba(220, 38, 38, 0.08);
+  backdrop-filter: blur(4px);
+  color: #f87171;
+  padding: 16px 22px;
+  border-radius: 14px;
+  border-left: 5px solid #ef4444;
+  font-weight: 500;
+  border: 1px solid rgba(239, 68, 68, 0.15);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.3);
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  padding-top: 18px;
+  letter-spacing: 0.2px;
+}
+
+footer p {
+  margin-bottom: 4px;
+}
+
+.link-btn {
+  width: auto;
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: underline;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.link-btn:hover {
+  color: #4fc3f7;
+  background: none;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .container {
+    max-width: 90%;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+  .container {
+    padding: 24px 20px;
+    border-radius: 24px;
+  }
+  .header-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  header h1 {
+    font-size: 1.8rem;
+  }
+  .upload-section {
+    padding: 18px 16px;
+  }
+  .file-group input[type="file"] {
+    font-size: 0.85rem;
+    padding: 10px 14px;
+  }
+  button {
+    font-size: 1rem;
+    padding: 14px;
+  }
+  #resultOutput {
+    padding: 16px 18px;
+  }
+  .list-item {
+    padding: 10px 14px;
+  }
+  .language-switcher {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 380px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+  header p {
+    font-size: 0.9rem;
+  }
+  #resultOutput h2 {
+    font-size: 1.1rem;
+  }
+  .lang-btn {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+  }
+}
